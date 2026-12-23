@@ -5,25 +5,84 @@
   "emptyState": "@l10n:panel.empty",
   "errorState": "@l10n:panel.error",
   "state": {"term":""},
-  "dataSources": [],
+  "dataSources": [{"id":"recent","operation":"history","name":"@l10n:field.history","input":{"limit":1}}],
   "actions": [
-    {"id":"lookup","name":"@l10n:action.lookup","operation":"lookup","input":{"text":"$state.term"}}
+    {"id":"lookup","name":"@l10n:action.lookup","operation":"lookup","input":{"text":"$state.term"}},
+    {
+      "id": "favorite",
+      "operation": "add",
+      "name": "@l10n:action.favorite",
+      "input": {
+        "revision": "$data.recent.revision",
+        "records": [{"id":"$new.id","term":"$result.term","meaning":"","note":"","example":"","favorite":true}]
+      }
+    },
+    {
+      "id": "prepare",
+      "operation": "prepare",
+      "name": "@l10n:action.prepare",
+      "input": {"term":"$result.term","revision":"$data.recent.revision","history":"$data.recent.items"}
+    },
+    {
+      "id": "remember",
+      "operation": "remember",
+      "name": "@l10n:action.remember",
+      "input": {"records":"$result.records","revision":"$result.revision"}
+    },
+    {
+      "id": "clear",
+      "operation": "clear",
+      "name": "@l10n:action.clear",
+      "input": {"id":"$row.id","version":"$row.version","revision":"$data.recent.revision"}
+    }
   ],
   "layout": [
     {"type":"binding","title":"@l10n:field.source"},
     {"type":"search","id":"term","title":"@l10n:field.term","action":"lookup","required":true},
-    {"type":"result","action":"lookup","title":"@l10n:field.match",
-     "fields":["term","found","definition","truncated"],
-     "columns":{
-       "term":{"label":"@l10n:field.term"},
-       "found":{"label":"@l10n:field.found"},
-       "definition":{"label":"@l10n:field.definition"},
-       "truncated":{"label":"@l10n:field.truncated"}
-     }},
+    {
+      "type": "result",
+      "action": "lookup",
+      "title": "@l10n:field.match",
+      "fields": ["term","found","definition","truncated"],
+      "columns": {
+        "term": {"label":"@l10n:field.term"},
+        "found": {"label":"@l10n:field.found"},
+        "definition": {"label":"@l10n:field.definition"},
+        "truncated": {"label":"@l10n:field.truncated"}
+      }
+    },
     {"type":"text","text":"@l10n:guide.missing"},
-    {"type":"group","title":"@l10n:guide.selection","children":[
-      {"type":"text","text":"@l10n:guide.explain"},
-      {"type":"text","text":"@l10n:guide.flashcards"}
-    ]}
+    {"type":"button","title":"@l10n:action.favorite","action":"favorite"},
+    {"type":"navigation","target":"vocabulary","title":"@l10n:view.vocabulary.name"},
+    {
+      "type": "group",
+      "title": "@l10n:guide.selection",
+      "children": [{"type":"text","text":"@l10n:guide.explain"},{"type":"text","text":"@l10n:guide.flashcards"}]
+    },
+    {
+      "type": "group",
+      "title": "@l10n:field.history",
+      "children": [
+        {"type":"text","text":"@l10n:guide.history"},
+        {"type":"button","title":"@l10n:action.prepare","action":"prepare"},
+        {
+          "type": "result",
+          "action": "prepare",
+          "itemsKey": "records",
+          "title": "@l10n:action.prepare",
+          "fields": ["terms"],
+          "columns": {"terms":{"label":"@l10n:field.terms"}}
+        },
+        {"type":"button","title":"@l10n:action.remember","action":"remember"},
+        {
+          "type": "list",
+          "source": "recent",
+          "title": "@l10n:field.stored",
+          "fields": ["terms"],
+          "columns": {"terms":{"label":"@l10n:field.terms"}},
+          "children": [{"type":"button","title":"@l10n:action.clear","action":"clear"}]
+        }
+      ]
+    }
   ]
 }

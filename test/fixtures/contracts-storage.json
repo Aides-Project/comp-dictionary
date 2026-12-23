@@ -1,0 +1,23 @@
+[
+  {"connector":"dictionary","operation":"list","caller":"script","input":{"limit":25,"offset":0,"sort":"term","where":[{"field":"term","op":"contains","value":"风"}]},"expect":"accept"},
+  {"connector":"dictionary","operation":"list","caller":"view","input":{"limit":25,"offset":0,"sort":"term"},"expect":"deny"},
+  {"connector":"dictionary","operation":"list","caller":"script","input":{"limit":25,"offset":0,"sort":"term","where":[{"field":"note","op":"contains","value":"风"}]},"expect":"deny"},
+  {"connector":"dictionary","operation":"entries","caller":"view","input":{"term":"","favorites":false,"page":1},"output":{"items":[],"revision":1,"total":0,"partial":false},"expect":"accept"},
+  {"connector":"dictionary","operation":"entries","caller":"view","input":{"term":"","favorites":false,"page":0},"expect":"deny"},
+  {"connector":"dictionary","operation":"entries","caller":"agent","input":{"term":"wind","favorites":true,"page":1},"expect":"deny"},
+  {"connector":"dictionary","operation":"add","caller":"view","input":{"revision":0,"records":[{"id":"21AE03EB-66C3-45E7-B58D-CA0E8F6913EC","term":"wind","meaning":"风","example":"A warm wind blew.","note":"Noun","favorite":true}]},"expect":"accept"},
+  {"connector":"dictionary","operation":"add","caller":"view","input":{"revision":0,"records":[{"id":"21AE03EB-66C3-45E7-B58D-CA0E8F6913EC","term":"wind","definition":"unexpected","meaning":"","example":"","note":"","favorite":true}]},"expect":"deny"},
+  {"connector":"dictionary","operation":"edit","caller":"view","input":{"revision":1,"records":[{"id":"21AE03EB-66C3-45E7-B58D-CA0E8F6913EC","term":"wind","meaning":"风","example":"","note":"","favorite":true,"version":1}]},"expect":"accept"},
+  {"connector":"dictionary","operation":"edit","caller":"view","input":{"revision":1,"records":[{"id":"21AE03EB-66C3-45E7-B58D-CA0E8F6913EC","term":"wind","meaning":"风","example":"","note":"","favorite":true}]},"expect":"deny"},
+  {"connector":"dictionary","operation":"remove","caller":"view","input":{"revision":2,"id":"21AE03EB-66C3-45E7-B58D-CA0E8F6913EC","version":2},"expect":"accept"},
+  {"connector":"dictionary","operation":"remove","caller":"view","input":{"id":"21AE03EB-66C3-45E7-B58D-CA0E8F6913EC","version":2},"expect":"deny"},
+  {"connector":"dictionary","operation":"history","caller":"view","input":{"limit":1},"expect":"accept"},
+  {"connector":"dictionary","operation":"history","caller":"agent","input":{"limit":1},"expect":"deny"},
+  {"connector":"dictionary","operation":"prepare","caller":"view","input":{"term":"café","revision":1,"history":[]},"output":{"revision":1,"records":[{"id":"recent","terms":"café"}]},"expect":"accept"},
+  {"connector":"dictionary","operation":"prepare","caller":"view","input":{"term":"wind","definition":"unexpected","revision":0,"history":[]},"expect":"deny"},
+  {"connector":"dictionary","operation":"remember","caller":"view","input":{"revision":2,"records":[{"id":"recent","terms":"风筝\ncafé","version":1}]},"expect":"accept"},
+  {"connector":"dictionary","operation":"remember","caller":"view","input":{"revision":2,"records":[{"id":"recent","terms":"风筝","version":1,"definition":"unexpected"}]},"expect":"deny"},
+  {"connector":"dictionary","operation":"clear","caller":"view","input":{"revision":3,"id":"recent","version":2},"expect":"accept"},
+  {"connector":"dictionary","operation":"clear","caller":"view","input":{"revision":3,"id":"other","version":2},"expect":"deny"},
+  {"connector":"dictionary","operation":"clear","caller":"script","input":{"revision":3,"id":"recent","version":2},"expect":"deny"}
+]

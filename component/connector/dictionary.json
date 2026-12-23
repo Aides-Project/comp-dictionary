@@ -4,7 +4,7 @@
     {
       "id": "lookup",
       "name": "Look up one word or phrase on the selected Mac",
-      "aliases": ["查系统词典", "查询短语"],
+      "aliases": ["查系统词典","查询短语"],
       "description": "Look up one explicitly requested term. Supply only that selection. Omit offset for the entire phrase. Optional offset points at a character in the selection in zero-based UTF-16 units. Never enumerate a dictionary, save or forward its definition. Report the first system match as plain text. On no match, suggest checking enabled dictionaries on the selected Mac.",
       "input": {
         "type": "object",
@@ -30,13 +30,424 @@
       "effects": ["read"],
       "resources": ["apple"],
       "availability": ["view","agent"],
-      "execution": {
-        "adapter": "host",
-        "version": 1,
-        "capability": "apple",
-        "profile": {"id":"apple.dictionary"},
-        "action": "read"
-      }
+      "execution": {"adapter":"host","version":1,"capability":"apple","profile":{"id":"apple.dictionary"},"action":"read"}
+    },
+    {
+      "id": "list",
+      "name": "Read one page of personal entries",
+      "input": {
+        "type": "object",
+        "properties": {
+          "sort": {"type":"string","enum":["term"]},
+          "limit": {"type":"integer","minimum":1,"maximum":25},
+          "offset": {"type":"integer","minimum":0,"maximum":9007199254740991},
+          "filter": {
+            "type": "object",
+            "properties": {"favorite":{"type":"boolean"}},
+            "required": ["favorite"],
+            "additionalProperties": false
+          },
+          "where": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {"type":"string","enum":["term"]},
+                "op": {"type":"string","enum":["contains"]},
+                "value": {"type":"string","minLength":1,"maxLength":256}
+              },
+              "required": ["field","op","value"],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": ["sort","limit","offset"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type":"string","format":"uuid"},
+                "term": {"type":"string","minLength":1,"maxLength":256},
+                "meaning": {"type":"string","minLength":0,"maxLength":1024},
+                "example": {"type":"string","minLength":0,"maxLength":512},
+                "note": {"type":"string","minLength":0,"maxLength":512},
+                "favorite": {"type":"boolean"},
+                "version": {"type":"integer","minimum":1,"maximum":9007199254740991}
+              },
+              "required": ["id","term","meaning","example","note","favorite","version"],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 25
+          },
+          "total": {"type":"integer","minimum":0,"maximum":9007199254740991},
+          "partial": {"type":"boolean"},
+          "revision": {"type":"integer","minimum":0,"maximum":9007199254740991}
+        },
+        "required": ["items","total","partial","revision"],
+        "additionalProperties": false
+      },
+      "effects": ["read"],
+      "availability": ["script"],
+      "execution": {"adapter":"storage","action":"list","slot":"vocabulary","collection":"entries"}
+    },
+    {
+      "id": "entries",
+      "name": "Find personal entries",
+      "input": {
+        "type": "object",
+        "properties": {
+          "term": {"type":"string","minLength":0,"maxLength":256},
+          "favorites": {"type":"boolean"},
+          "page": {"type":"integer","minimum":1,"maximum":1000000}
+        },
+        "required": ["term","favorites","page"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type":"string","format":"uuid"},
+                "term": {"type":"string","minLength":1,"maxLength":256},
+                "meaning": {"type":"string","minLength":0,"maxLength":1024},
+                "example": {"type":"string","minLength":0,"maxLength":512},
+                "note": {"type":"string","minLength":0,"maxLength":512},
+                "favorite": {"type":"boolean"},
+                "version": {"type":"integer","minimum":1,"maximum":9007199254740991}
+              },
+              "required": ["id","term","meaning","example","note","favorite","version"],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 25
+          },
+          "total": {"type":"integer","minimum":0,"maximum":9007199254740991},
+          "partial": {"type":"boolean"},
+          "revision": {"type":"integer","minimum":0,"maximum":9007199254740991}
+        },
+        "required": ["items","total","partial","revision"],
+        "additionalProperties": false
+      },
+      "effects": ["read"],
+      "availability": ["view"],
+      "execution": {"adapter":"javascript","script":"connector/scripts/entries.js","reads":["list"]}
+    },
+    {
+      "id": "add",
+      "name": "Save a new personal entry",
+      "input": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type":"string","format":"uuid"},
+                "term": {"type":"string","minLength":1,"maxLength":256},
+                "meaning": {"type":"string","minLength":0,"maxLength":1024},
+                "example": {"type":"string","minLength":0,"maxLength":512},
+                "note": {"type":"string","minLength":0,"maxLength":512},
+                "favorite": {"type":"boolean"}
+              },
+              "required": ["id","term","meaning","example","note","favorite"],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "revision": {"type":"integer","minimum":0,"maximum":9007199254740991}
+        },
+        "required": ["records","revision"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "changed": {"type":"integer","minimum":0,"maximum":1},
+          "revision": {"type":"integer","minimum":0,"maximum":9007199254740991}
+        },
+        "required": ["changed","revision"],
+        "additionalProperties": false
+      },
+      "effects": ["create"],
+      "availability": ["view"],
+      "execution": {"adapter":"storage","action":"commit","slot":"vocabulary","collection":"entries"}
+    },
+    {
+      "id": "edit",
+      "name": "Edit a personal entry",
+      "input": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type":"string","format":"uuid"},
+                "term": {"type":"string","minLength":1,"maxLength":256},
+                "meaning": {"type":"string","minLength":0,"maxLength":1024},
+                "example": {"type":"string","minLength":0,"maxLength":512},
+                "note": {"type":"string","minLength":0,"maxLength":512},
+                "favorite": {"type":"boolean"},
+                "version": {"type":"integer","minimum":1,"maximum":9007199254740991}
+              },
+              "required": ["id","term","meaning","example","note","favorite","version"],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "revision": {"type":"integer","minimum":0,"maximum":9007199254740991}
+        },
+        "required": ["records","revision"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "changed": {"type":"integer","minimum":0,"maximum":1},
+          "revision": {"type":"integer","minimum":0,"maximum":9007199254740991}
+        },
+        "required": ["changed","revision"],
+        "additionalProperties": false
+      },
+      "effects": ["update"],
+      "availability": ["view"],
+      "execution": {"adapter":"storage","action":"commit","slot":"vocabulary","collection":"entries"}
+    },
+    {
+      "id": "remove",
+      "name": "Delete a personal entry",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {"type":"string","format":"uuid"},
+          "version": {"type":"integer","minimum":1,"maximum":9007199254740991},
+          "revision": {"type":"integer","minimum":0,"maximum":9007199254740991}
+        },
+        "required": ["id","version","revision"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "changed": {"type":"integer","minimum":0,"maximum":1},
+          "revision": {"type":"integer","minimum":0,"maximum":9007199254740991}
+        },
+        "required": ["changed","revision"],
+        "additionalProperties": false
+      },
+      "effects": ["delete"],
+      "availability": ["view"],
+      "execution": {"adapter":"storage","action":"delete","slot":"vocabulary","collection":"entries"}
+    },
+    {
+      "id": "history",
+      "name": "Read saved lookup history",
+      "input": {
+        "type": "object",
+        "properties": {"limit":{"type":"integer","minimum":1,"maximum":1}},
+        "required": ["limit"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type":"string","enum":["recent"]},
+                "terms": {"type":"string","minLength":1,"maxLength":5139},
+                "version": {"type":"integer","minimum":1,"maximum":9007199254740991}
+              },
+              "required": ["id","terms","version"],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 1
+          },
+          "total": {"type":"integer","minimum":0,"maximum":9007199254740991},
+          "partial": {"type":"boolean"},
+          "revision": {"type":"integer","minimum":0,"maximum":9007199254740991}
+        },
+        "required": ["items","total","partial","revision"],
+        "additionalProperties": false
+      },
+      "effects": ["read"],
+      "availability": ["view"],
+      "execution": {"adapter":"storage","action":"list","slot":"vocabulary","collection":"history"}
+    },
+    {
+      "id": "prepare",
+      "name": "Preview recent terms",
+      "input": {
+        "type": "object",
+        "properties": {
+          "term": {"type":"string","minLength":1,"maxLength":256},
+          "revision": {"type":"integer","minimum":0,"maximum":9007199254740991},
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type":"string","enum":["recent"]},
+                "terms": {"type":"string","minLength":1,"maxLength":5139},
+                "version": {"type":"integer","minimum":1,"maximum":9007199254740991}
+              },
+              "required": ["id","terms","version"],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 1
+          }
+        },
+        "required": ["term","revision","history"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type":"string","enum":["recent"]},
+                "terms": {"type":"string","minLength":1,"maxLength":5139},
+                "version": {"type":"integer","minimum":1,"maximum":9007199254740991}
+              },
+              "required": ["id","terms"],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "revision": {"type":"integer","minimum":0,"maximum":9007199254740991}
+        },
+        "required": ["records","revision"],
+        "additionalProperties": false
+      },
+      "effects": ["read"],
+      "availability": ["view"],
+      "execution": {"adapter":"javascript","script":"connector/scripts/history.js","reads":[]}
+    },
+    {
+      "id": "remember",
+      "name": "Keep up to 20 recent terms",
+      "input": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type":"string","enum":["recent"]},
+                "terms": {"type":"string","minLength":1,"maxLength":5139},
+                "version": {"type":"integer","minimum":1,"maximum":9007199254740991}
+              },
+              "required": ["id","terms"],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "revision": {"type":"integer","minimum":0,"maximum":9007199254740991}
+        },
+        "required": ["records","revision"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "changed": {"type":"integer","minimum":0,"maximum":1},
+          "revision": {"type":"integer","minimum":0,"maximum":9007199254740991}
+        },
+        "required": ["changed","revision"],
+        "additionalProperties": false
+      },
+      "effects": ["create","update"],
+      "availability": ["view"],
+      "execution": {"adapter":"storage","action":"commit","slot":"vocabulary","collection":"history"}
+    },
+    {
+      "id": "clear",
+      "name": "Clear saved lookup history",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {"type":"string","enum":["recent"]},
+          "version": {"type":"integer","minimum":1,"maximum":9007199254740991},
+          "revision": {"type":"integer","minimum":0,"maximum":9007199254740991}
+        },
+        "required": ["id","version","revision"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "changed": {"type":"integer","minimum":0,"maximum":1},
+          "revision": {"type":"integer","minimum":0,"maximum":9007199254740991}
+        },
+        "required": ["changed","revision"],
+        "additionalProperties": false
+      },
+      "effects": ["delete"],
+      "availability": ["view"],
+      "execution": {"adapter":"storage","action":"delete","slot":"vocabulary","collection":"history"}
+    }
+  ],
+  "datasets": [
+    {
+      "id": "vocabulary",
+      "name": "Personal dictionary",
+      "version": 1,
+      "collections": [
+        {
+          "id": "entries",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": {"type":"string","format":"uuid"},
+              "term": {"type":"string","minLength":1,"maxLength":256},
+              "meaning": {"type":"string","minLength":0,"maxLength":1024},
+              "example": {"type":"string","minLength":0,"maxLength":512},
+              "note": {"type":"string","minLength":0,"maxLength":512},
+              "favorite": {"type":"boolean"}
+            },
+            "required": ["id","term","meaning","example","note","favorite"],
+            "additionalProperties": false
+          },
+          "unique": ["id","term"]
+        },
+        {
+          "id": "history",
+          "schema": {
+            "type": "object",
+            "properties": {"id":{"type":"string","enum":["recent"]},"terms":{"type":"string","minLength":1,"maxLength":5139}},
+            "required": ["id","terms"],
+            "additionalProperties": false
+          },
+          "unique": ["id"]
+        }
+      ]
     }
   ]
 }

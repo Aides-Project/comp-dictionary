@@ -4,16 +4,20 @@
   "name": "Dictionary",
   "version": "1.0.0",
   "minAidesVersion": "0.8.1",
-  "description": "Look up a word or phrase on the selected Mac and ask for an independent AI explanation.",
+  "description": "Look up words on a selected Mac. Collect favorites, write definitions and examples, and ask for an AI explanation.",
   "license": "MIT",
-  "keywords": ["dictionary", "phrase", "vocabulary", "查词", "词典", "短语", "生词"],
-  "connectors": [
-    {"id":"dictionary","name":"Dictionary","entry":"connector/dictionary.json"}
-  ],
+  "keywords": ["dictionary","phrase","vocabulary","查词","词典","短语","生词"],
+  "connectors": [{"id":"dictionary","name":"Dictionary","entry":"connector/dictionary.json"}],
   "views": [
-    {"id":"panel","name":"Look Up","entry":"views/panel.json","requires":["connector:dictionary"]}
+    {"id":"panel","name":"Look Up","entry":"views/panel.json","requires":["connector:dictionary"]},
+    {"id":"vocabulary","name":"My Dictionary","entry":"views/vocabulary.json","requires":["connector:dictionary"]}
   ],
   "skills": [
-    {"id":"explain","name":"Explain a word","entry":"skills/explain/SKILL.md","aliases":["Explain a phrase","AI 解释","解释词义","举例说明"]}
+    {
+      "id": "explain",
+      "name": "Explain a word",
+      "entry": "skills/explain/SKILL.md",
+      "aliases": ["Explain a phrase","AI 解释","解释词义","举例说明"]
+    }
   ]
 }

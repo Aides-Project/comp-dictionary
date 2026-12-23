@@ -1,0 +1,113 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.vocabulary.name",
+  "accessibility": "@l10n:vocabulary.accessibility",
+  "emptyState": "@l10n:vocabulary.empty",
+  "errorState": "@l10n:vocabulary.error",
+  "state": {
+    "term": "",
+    "page": 1,
+    "favorites": false,
+    "new-term": "",
+    "new-meaning": "",
+    "new-note": "",
+    "new-example": "",
+    "new-favorite": false
+  },
+  "dataSources": [
+    {
+      "id": "entries",
+      "operation": "entries",
+      "name": "@l10n:field.personal",
+      "input": {"term":"$state.term","page":"$state.page","favorites":"$state.favorites"}
+    }
+  ],
+  "actions": [
+    {
+      "id": "add",
+      "operation": "add",
+      "name": "@l10n:action.add",
+      "input": {
+        "revision": "$data.entries.revision",
+        "records": [
+          {
+            "id": "$new.id",
+            "term": "$state.new-term",
+            "meaning": "$state.new-meaning",
+            "example": "$state.new-example",
+            "note": "$state.new-note",
+            "favorite": "$state.new-favorite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edit",
+      "operation": "edit",
+      "name": "@l10n:action.edit",
+      "input": {
+        "revision": "$data.entries.revision",
+        "records": [
+          {
+            "id": "$row.id",
+            "version": "$row.version",
+            "term": "$state.edit-term",
+            "meaning": "$state.edit-meaning",
+            "example": "$state.edit-example",
+            "note": "$state.edit-note",
+            "favorite": "$state.edit-favorite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "remove",
+      "operation": "remove",
+      "name": "@l10n:action.remove",
+      "input": {"revision":"$data.entries.revision","id":"$row.id","version":"$row.version"}
+    }
+  ],
+  "layout": [
+    {
+      "type": "sheet",
+      "title": "@l10n:action.create",
+      "children": [
+        {"type":"text","text":"@l10n:guide.entry"},
+        {"type":"input","id":"new-term","title":"@l10n:field.term","required":true},
+        {"type":"multiline","id":"new-meaning","title":"@l10n:field.meaning"},
+        {"type":"multiline","id":"new-example","title":"@l10n:field.example"},
+        {"type":"multiline","id":"new-note","title":"@l10n:field.note"},
+        {"type":"toggle","id":"new-favorite","title":"@l10n:field.favorite"},
+        {"type":"button","title":"@l10n:action.add","action":"add"}
+      ]
+    },
+    {"type":"toggle","id":"favorites","title":"@l10n:field.favorites"},
+    {"type":"number","id":"page","title":"@l10n:field.page","integer":true,"required":true},
+    {"type":"search","id":"term","title":"@l10n:field.search"},
+    {"type":"text","text":"@l10n:guide.filter"},
+    {"type":"stat","title":"@l10n:field.total","source":"entries","fields":["total"]},
+    {
+      "type": "table",
+      "title": "@l10n:field.personal",
+      "source": "entries",
+      "fields": ["term","meaning","favorite","example","note"],
+      "columns": {
+        "term": {"label":"@l10n:field.term"},
+        "meaning": {"label":"@l10n:field.meaning"},
+        "favorite": {"label":"@l10n:field.favorite"},
+        "example": {"label":"@l10n:field.example","detail":true},
+        "note": {"label":"@l10n:field.note","detail":true}
+      },
+      "children": [
+        {"type":"text","text":"@l10n:guide.flashcards"},
+        {"type":"input","id":"edit-term","title":"@l10n:field.term","required":true,"initialField":"term"},
+        {"type":"multiline","id":"edit-meaning","title":"@l10n:field.meaning","initialField":"meaning"},
+        {"type":"multiline","id":"edit-example","title":"@l10n:field.example","initialField":"example"},
+        {"type":"multiline","id":"edit-note","title":"@l10n:field.note","initialField":"note"},
+        {"type":"toggle","id":"edit-favorite","title":"@l10n:field.favorite","initialField":"favorite"},
+        {"type":"button","title":"@l10n:action.edit","action":"edit"},
+        {"type":"button","title":"@l10n:action.remove","action":"remove"}
+      ]
+    }
+  ]
+}
