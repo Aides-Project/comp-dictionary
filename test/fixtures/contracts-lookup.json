@@ -1,0 +1,19 @@
+[
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"text":"ice cream"},"output":{"source":"system","term":"ice cream","found":true,"definition":"An invented example.","truncated":false},"expect":"accept"},
+  {"connector":"dictionary","operation":"lookup","caller":"agent","input":{"text":"读📖 apple","offset":4},"output":{"source":"system","term":"apple","found":true,"definition":"示例","truncated":true},"expect":"accept"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"text":"未匹配"},"output":{"source":"system","term":"未匹配","found":false,"definition":"","truncated":false},"expect":"accept"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"text":"…","offset":0},"output":{"source":"system","term":"","found":false,"definition":"","truncated":false},"expect":"accept"},
+  {"connector":"dictionary","operation":"lookup","caller":"script","input":{"text":"apple"},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"widget","input":{"text":"apple"},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"automation","input":{"text":"apple"},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"text":"apple","resource":"other"},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"text":"apple","device":"other"},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"text":["one","two"]},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"text":""},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"text":"apple","offset":-1},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"agent","input":{"text":"apple","offset":0.5},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"text":"apple","offset":256},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"text":"apple"},"output":{"source":"ai","term":"apple","found":true,"definition":"example","truncated":false},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"text":"apple"},"output":{"source":"system","term":"apple","found":true,"definition":"example","truncated":false,"url":"hidden"},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"text":"apple"},"output":{"definition":"example"},"expect":"deny"}
+]

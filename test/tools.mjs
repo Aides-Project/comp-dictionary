@@ -10,7 +10,7 @@ export const cli = process.env.AIDES_COMPONENT_CLI ?? fileURLToPath(new URL('../
 export function project(t, example) {
   const dir = mkdtempSync(join(tmpdir(), 'component-example-'))
   t.after(() => rmSync(dir, {recursive: true, force: true}))
-  cpSync(example, dir, {recursive: true})
+  cpSync(example, join(dir,'component'), {recursive: true})
   function run(args, expectedStatus = 0) {
     const result = spawnSync(process.execPath, [cli, ...args, '--json'], {cwd: dir, encoding: 'utf8'})
     assert.equal(result.status, expectedStatus, result.stderr || result.stdout)

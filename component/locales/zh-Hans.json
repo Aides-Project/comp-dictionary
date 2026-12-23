@@ -1,0 +1,21 @@
+{
+  "component.name": "词典",
+  "component.description": "在所选 Mac 上查词或短语，也可单独请求 AI 解释。",
+  "connector.dictionary.name": "词典",
+  "skill.explain.name": "解释词义",
+  "view.panel.name": "查词",
+  "panel.accessibility": "使用所选 Mac 上的系统词典查询单个词或短语",
+  "panel.empty": "输入一个词或短语。仅查询所选 Mac 上已启用的词典。",
+  "panel.error": "请检查词典绑定，重新连接并解锁所选 Mac 后再试。",
+  "action.lookup": "查词",
+  "field.source": "所选 Mac 的系统词典",
+  "field.term": "词或短语",
+  "field.match": "系统首个匹配结果",
+  "field.found": "找到匹配",
+  "field.definition": "系统释义 · 纯文本",
+  "field.truncated": "释义已截短",
+  "guide.missing": "没有释义？请检查拼写，并确认所选 Mac 的「词典」中已启用相应词典。该 Mac 可离线查词。",
+  "guide.selection": "只选中词语，不含系统释义",
+  "guide.explain": "选择「询问 Aides」和「解释词义」技能可获取 AI 解释与原创例句。发送前请核对模型与选文。",
+  "guide.flashcards": "先在本领域绑定闪卡，再选择「添加到闪卡」预览卡片。请用自己的话填写答案，核对目标后再确认。"
+}

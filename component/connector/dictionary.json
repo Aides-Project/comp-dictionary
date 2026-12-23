@@ -1,0 +1,42 @@
+{
+  "resources": [{"id":"apple","type":"resource"}],
+  "operations": [
+    {
+      "id": "lookup",
+      "name": "Look up one word or phrase on the selected Mac",
+      "aliases": ["查系统词典", "查询短语"],
+      "description": "Look up one explicitly requested term. Supply only that selection. Omit offset for the entire phrase. Optional offset points at a character in the selection in zero-based UTF-16 units. Never enumerate a dictionary, save or forward its definition. Report the first system match as plain text. On no match, suggest checking enabled dictionaries on the selected Mac.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "text": {"type":"string","minLength":1,"maxLength":256},
+          "offset": {"type":"integer","minimum":0,"maximum":255}
+        },
+        "required": ["text"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {"type":"string","enum":["system"]},
+          "term": {"type":"string","maxLength":256},
+          "found": {"type":"boolean"},
+          "definition": {"type":"string","maxLength":8192},
+          "truncated": {"type":"boolean"}
+        },
+        "required": ["source","term","found","definition","truncated"],
+        "additionalProperties": false
+      },
+      "effects": ["read"],
+      "resources": ["apple"],
+      "availability": ["view","agent"],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "apple",
+        "profile": {"id":"apple.dictionary"},
+        "action": "read"
+      }
+    }
+  ]
+}

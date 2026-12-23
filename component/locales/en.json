@@ -1,0 +1,21 @@
+{
+  "component.name": "Dictionary",
+  "component.description": "Look up a word or phrase on the selected Mac and ask for an independent AI explanation.",
+  "connector.dictionary.name": "Dictionary",
+  "skill.explain.name": "Explain a word",
+  "view.panel.name": "Look Up",
+  "panel.accessibility": "Look up one word or phrase in the selected Mac’s dictionaries",
+  "panel.empty": "Enter one word or phrase. Only the selected Mac’s enabled dictionaries are searched.",
+  "panel.error": "Check the Dictionary binding, then reconnect and unlock the selected Mac. Retry when ready.",
+  "action.lookup": "Look Up",
+  "field.source": "System dictionary on the selected Mac",
+  "field.term": "Word or phrase",
+  "field.match": "First system match",
+  "field.found": "Match found",
+  "field.definition": "System definition · plain text",
+  "field.truncated": "Definition shortened",
+  "guide.missing": "No definition? Check spelling and enable the right dictionaries in Dictionary on the selected Mac. Lookup works offline on that Mac.",
+  "guide.selection": "Select the word, without the system definition",
+  "guide.explain": "For an AI explanation and an original example, choose Ask Aides and the Explain a word skill. Check the model and text before sending.",
+  "guide.flashcards": "Choose Add to Flashcards to review a card. Connect Flashcards in this Area first. Write the answer in your own words and confirm the destination."
+}
