@@ -6,6 +6,16 @@ import connector from '../component/connector/dictionary.json' with {type:'json'
 import panel from '../component/views/panel.json' with {type:'json'}
 import vocabulary from '../component/views/vocabulary.json' with {type:'json'}
 
+test('Favorite values use the component language in personal search results', () => {
+  const table = vocabulary.layout.find(n=>n.type==='list')
+  assert.ok(table.fields.includes('favorite'))
+  for (const [code,yes,no] of [['en','Yes','No'],['zh-Hans','是','否']]) {
+    const labels = JSON.parse(readFileSync(new URL('../component/locales/'+code+'.json',import.meta.url),'utf8'))
+    assert.equal(labels['ui.bool.true'],yes)
+    assert.equal(labels['ui.bool.false'],no)
+  }
+})
+
 function script(id) {
   const {execution} = connector.operations.find(op => op.id === id)
   const source = readFileSync(new URL('../component/'+execution.script,import.meta.url),'utf8')

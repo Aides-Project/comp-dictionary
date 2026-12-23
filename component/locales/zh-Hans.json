@@ -1,6 +1,8 @@
 {
   "component.name": "词典",
   "component.description": "在所选 Mac 上查词，收藏词语，自建释义和例句，也可单独请求 AI 解释。",
+  "ui.bool.true": "是",
+  "ui.bool.false": "否",
   "connector.dictionary.name": "词典",
   "skill.explain.name": "解释词义",
   "view.panel.name": "查词",

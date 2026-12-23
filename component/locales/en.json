@@ -1,6 +1,8 @@
 {
   "component.name": "Dictionary",
   "component.description": "Look up words on a selected Mac. Collect favorites, write definitions and examples, and ask for an AI explanation.",
+  "ui.bool.true": "Yes",
+  "ui.bool.false": "No",
   "connector.dictionary.name": "Dictionary",
   "skill.explain.name": "Explain a word",
   "view.panel.name": "Look Up",
