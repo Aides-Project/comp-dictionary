@@ -55,12 +55,12 @@
     {"type":"button","title":"@l10n:action.favorite","action":"favorite"},
     {"type":"navigation","target":"vocabulary","title":"@l10n:view.vocabulary.name"},
     {
-      "type": "group",
+      "type": "form",
       "title": "@l10n:guide.selection",
       "children": [{"type":"text","text":"@l10n:guide.explain"},{"type":"text","text":"@l10n:guide.flashcards"}]
     },
     {
-      "type": "group",
+      "type": "form",
       "title": "@l10n:field.history",
       "children": [
         {"type":"text","text":"@l10n:guide.history"},

@@ -57,7 +57,7 @@ test('Personal search filters before paging and never invokes Apple lookup', () 
 })
 
 test('Edits retain the exact row identity, version and observed dataset revision', () => {
-  const table=vocabulary.layout.find(n=>n.type==='table')
+  const table=vocabulary.layout.find(n=>n.type==='list')
   const {records,revision}=vocabulary.actions.find(a=>a.id==='edit').input
   assert.equal(revision,'$data.entries.revision')
   assert.equal(records[0].version,'$row.version')

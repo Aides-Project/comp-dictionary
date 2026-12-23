@@ -1,0 +1,9 @@
+{
+  "entries": {
+    "revision": 5, "total": 2, "partial": false,
+    "items": [
+      {"id":"21AE03EB-66C3-45E7-B58D-CA0E8F6913EC","version":2,"term":"wind","meaning":"风","example":"A warm wind blew.","note":"Noun","favorite":false},
+      {"id":"3D8EAB10-2292-4266-AB74-E9F214A74140","version":1,"term":"风筝 kite","meaning":"纸做的玩具","example":"A red kite flew by.","note":"春天","favorite":true}
+    ]
+  }
+}

@@ -87,7 +87,7 @@
     {"type":"text","text":"@l10n:guide.filter"},
     {"type":"stat","title":"@l10n:field.total","source":"entries","fields":["total"]},
     {
-      "type": "table",
+      "type": "list",
       "title": "@l10n:field.personal",
       "source": "entries",
       "fields": ["term","meaning","favorite","example","note"],
