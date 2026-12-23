@@ -20,6 +20,34 @@ then send when ready. For study, select the word and choose **Add to Flashcards*
 Connect Flashcards in the same Area and review the question, your answer and the
 target before saving. Never use a system definition as the answer.
 
+## My Dictionary
+
+Create or select one personal dictionary dataset for this Area. Allow the
+personal entry read and search operations together. Enable add, edit, delete
+and history operations separately as needed. Bind My Dictionary and Look Up
+to the same connector for navigation. Personal entries work without a model,
+internet or an Apple source while your workspace host is available.
+
+- Use **New entry** for your definition, example sentence and notes. A term
+  must be unique. If a term exists, expand the entry and edit it. Change
+  **Favorite** there to keep or remove the bookmark without deleting the entry.
+- Search by term or show favorites only. Filtering happens before pagination.
+  Choose page 1 for a new search. With a blank search, reload the page to apply
+  the page number and favorites filter. Each page holds up to 25 entries.
+- **Save word as a new favorite** on Look Up uses the term and the dataset
+  revision returned by the history read. With history access disabled, create
+  favorites in My Dictionary. No system definition is included.
+- History is opt-in per lookup. Choose **Preview updated history**, review the
+  last 20 distinct terms, then save. Expand the saved terms and choose
+  **Clear all history** to delete the history row. Personal entries and other
+  records such as chats are independent.
+
+All writes need host approval. A changed revision or record version stops the
+write. Reload the entry, inspect the newest version and decide whether to
+edit again. Check any pending receipt before retrying. Removing the component
+leaves the dataset in the workspace. The first storage format is version 1.
+Keep the original dataset intact for any future copy migration or rollback.
+
 ## Local checks
 
 Use Node.js 24.12+ and check out the tools revision from the workflow.
@@ -37,3 +65,24 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 Use a disposable debug server and synthetic fixtures for integration tests.
 Do not use personal records. Test denial, revocation, an offline target and a
 missing dictionary before accepting a build. Publishing needs separate approval.
+
+### Isolated integration
+
+Set AIDES_DEBUG_SERVER to a compatible absolute debug AidesServer path with
+a matching AidesComponentRunner. Run the following from the repository root.
+
+~~~sh
+zip=dist/dictionary-1.0.0.zip
+node .aides-tools/cli/isolated.mts "$zip" test/fixtures/local.json
+node .aides-tools/cli/isolated.mts "$zip" test/fixtures/panel.json
+node integration/isolated.mjs "$zip"
+~~~
+
+The last check approves synthetic writes only in its own fresh workspace,
+tests denial without Apple access and confirms that clearing history leaves
+favorites intact. Use a debug desktop and the matching preview-panel.json
+and preview-vocabulary.json fixtures to check both languages and empty, error
+and denied states. Test the real lookup separately in a trusted test catalog.
+Check a phrase, mixed scripts, a missing word, target disconnect and revocation.
+Select a synthetic PDF word, preview a card with a bound target and cancel.
+Repeat without Flashcards access. Verify no write occurs in either case.
