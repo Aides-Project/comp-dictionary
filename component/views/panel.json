@@ -38,7 +38,8 @@
   ],
   "layout": [
     {"type":"binding","title":"@l10n:field.source"},
-    {"type":"search","id":"term","title":"@l10n:field.term","action":"lookup","required":true},
+    {"type":"input","id":"term","title":"@l10n:field.term","required":true},
+    {"type":"button","title":"@l10n:action.lookup","action":"lookup"},
     {
       "type": "result",
       "action": "lookup",

@@ -20,7 +20,9 @@ test('A single trusted Mac reads the selection on demand', () => {
   assert.equal(lookup.operation, 'lookup')
   assert.deepEqual(lookup.input, {text:'$state.term'})
   assert.ok(panel.layout.some(n => n.type === 'binding'))
-  assert.ok(panel.layout.some(n => n.type === 'search' && n.action === 'lookup' && n.required))
+  // Result-dependent actions must follow a submission that records the source row.
+  assert.ok(panel.layout.some(n => n.type === 'input' && n.id === 'term' && n.required && !n.action))
+  assert.ok(panel.layout.some(n => n.type === 'button' && n.action === 'lookup'))
   assert.deepEqual(panel.layout.find(n => n.type === 'result' && n.action === 'lookup').fields,
     ['term','found','definition','truncated'])
   for (const source of panel.dataSources) {
