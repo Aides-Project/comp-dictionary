@@ -1,54 +1,102 @@
 # Dictionary
 
-Use **Look Up** for one word or phrase in the dictionaries enabled on the Mac
-you choose. The result is the first system match in plain text. A missing
-definition can also mean the relevant dictionary is disabled. Check Dictionary
-on that Mac. Offline lookup still needs a reachable, unlocked target and a
-connection to your workspace host. A failed lookup never tries another Mac or
-sends the word to an AI service.
+## Overview
 
-Install through the signed Aides catalog on Aides 0.8.1 or later. Both client and
-server need Apple v1. In an Area, bind Dictionary, allow lookup and select the
-Mac before enabling Look Up. Agent requests need their own applicable grants.
-The optional zero-based UTF-16 offset selects one word in a short selection.
-Omit the offset for a complete phrase. Limit input to 256 UTF-16 units and one
-line. The host limits the result to 8,192 units and reports truncation.
+Dictionary helps readers look up a word or phrase on a Mac they choose and
+build a personal vocabulary in Aides. This component is in development and
+has no official catalog release yet.
 
-For an independent AI explanation choose **Explain a word** in Chat. From a
-supported selection use **Ask Aides**, check the term, select the skill and model,
-then send when ready. For study, select the word and choose **Add to Flashcards**.
-Connect Flashcards in the same Area and review the question, your answer and the
-target before saving. Never use a system definition as the answer.
+## Features
 
-## My Dictionary
+- **Look Up** shows the first match from the selected Mac’s enabled
+  dictionaries as plain text. If a lookup fails, it never tries another Mac
+  or sends the term to an AI service.
+- **My Dictionary** stores your own definitions, example sentences, notes
+  and favorites. You can also choose which terms to keep in lookup history.
+- **Explain a word** is a separate Chat skill. It labels its AI explanation
+  and gives an original example.
 
-Create or select one personal dictionary dataset for this Area. Allow the
-personal entry read and search operations together. Enable add, edit, delete
-and history operations separately as needed. Bind My Dictionary and Look Up
-to the same connector for navigation. Personal entries work without a model,
-internet or an Apple source while your workspace host is available.
+## Getting started
 
-- Use **New entry** for your definition, example sentence and notes. A term
-  must be unique. If a term exists, expand the entry and edit it. Change
-  **Favorite** there to keep or remove the bookmark without deleting the entry.
-- Search by term or show favorites only. Filtering happens before pagination.
-  Choose page 1 for a new search. With a blank search, reload the page to apply
-  the page number and favorites filter. Each page holds up to 25 entries.
-- **Save word as a new favorite** on Look Up uses the term and the dataset
-  revision returned by the history read. With history access disabled, create
-  favorites in My Dictionary. No system definition is included.
-- History is opt-in per lookup. Choose **Preview updated history**, review the
-  last 20 distinct terms, then save. Expand the saved terms and choose
-  **Clear all history** to delete the history row. Personal entries and other
-  records such as chats are independent.
+In a test workspace with Dictionary available, start with one lookup.
 
-All writes need host approval. A changed revision or record version stops the
-write. Reload the entry, inspect the newest version and decide whether to
-edit again. Check any pending receipt before retrying. Removing the component
-leaves the dataset in the workspace. The first storage format is version 1.
-Keep the original dataset intact for any future copy migration or rollback.
+1. Bind Dictionary in an Area, allow lookup and select the Mac to use.
+2. Enable **Look Up**. Enter one word or phrase on a single line and choose
+   **Look Up**. If there is no match, check spelling and the dictionaries
+   enabled in the Dictionary app on that Mac.
+3. To keep personal entries, create or select one personal dictionary dataset
+   for the Area. Bind **My Dictionary** and **Look Up** to the same connector
+   so you can navigate between them.
 
-## Local checks
+## Examples
+
+### Look up and remember a phrase
+
+Enter `ice cream` in **Look Up** to search for the whole phrase. To keep the
+term, choose **Preview updated history**, review the last 20 distinct terms
+and choose **Save history**. Each lookup is opt-in. Expand **Saved terms**
+and choose **Clear all history** to remove only that history. Personal
+entries, favorites and chats remain.
+
+**Save word as a new favorite** saves the term alone. This action uses the
+dataset revision from the history read. With history access disabled, create
+favorites in **My Dictionary**.
+
+### Write and find your own entry
+
+In **My Dictionary**, choose **New entry** and enter a unique term. For
+example, add `scoop` with the example “I ordered one scoop of ice cream.”
+Write your own definition and notes. If the term already exists, expand it
+and edit it. Change **Favorite** there to add or remove the bookmark.
+
+Search by term or turn on **Favorites only**. Filters apply before pagination.
+Start a new search on page 1. With a blank search, use **Reload** to apply
+the page number and favorites filter. A page holds up to 25 entries.
+
+### Ask for an explanation or make a card
+
+In Chat, choose **Explain a word** and ask “How is scoop used as a verb?”
+From a supported selection, select just the word and choose **Ask Aides**.
+Check the term, skill and model before sending.
+
+For study, select just the word and choose **Add to Flashcards**. Review
+the question, your own answer and the destination deck before saving.
+Never copy a system definition into a card.
+
+## Requirements
+
+- Use Aides 0.8.1 or later. For system lookup, both client and server need
+  Apple v1 support. The selected Mac must be reachable and unlocked. Lookup
+  works offline on that Mac while the workspace host remains reachable.
+- Personal entries need the workspace host. They work without an Apple
+  source, internet access or a model.
+- AI explanations need a configured Chat model. Saving a card requires
+  Flashcards connected in the same Area.
+
+## Permissions
+
+- Allow the selected Mac to look up one explicit term at a time. Agent
+  requests need their own applicable grants. The system definition stays
+  out of personal entries, history, AI prompts and cards.
+- Allow personal entry reads and searches together. Enable add, edit,
+  delete and history operations separately as needed. All writes need host
+  approval. If a dataset revision or record version changes, the write stops.
+  Check any pending receipt, reload the latest entry and review it before
+  deciding whether to retry.
+- The selected Chat model receives the text you choose to send. Flashcards
+  has its own binding and requires separate approval to save a card.
+
+Removing Dictionary leaves its dataset in the workspace.
+
+## Development
+
+The lookup operation accepts a single line of up to 256 UTF-16 units.
+Omit `offset` for a complete phrase or supply a zero-based UTF-16 offset
+to select one word. The host limits results to 8,192 units and reports
+truncation. The initial storage format is version 1. Preserve the original
+dataset for future copy migration or rollback.
+
+### Local checks
 
 Use Node.js 24.12+ and check out the tools revision from the workflow.
 
@@ -86,3 +134,18 @@ and denied states. Test the real lookup separately in a trusted test catalog.
 Check a phrase, mixed scripts, a missing word, target disconnect and revocation.
 Select a synthetic PDF word, preview a card with a bound target and cancel.
 Repeat without Flashcards access. Verify no write occurs in either case.
+
+## Contributing
+
+Follow the [contribution guide](CONTRIBUTING.md) and [development
+checklist](AGENTS.md). Include a synthetic regression case and report
+permission or compatibility changes and the verified archive digest.
+Keep the [changelog](CHANGELOG.md) up to date.
+
+Official installation goes through the signed Aides catalog once listed.
+GitHub Releases document changes. Source archives and test ZIPs are for
+development. Independent forks manage their own releases.
+
+## License
+
+[MIT](LICENSE). Keep the copyright and permission notice with copies.
