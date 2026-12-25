@@ -3,8 +3,8 @@
 ## Overview
 
 Dictionary helps readers look up a word or phrase on a Mac they choose and
-build a personal vocabulary in Aides. This component is in development and
-has no official catalog release yet.
+build a personal vocabulary in Aides. You can use your own vocabulary without
+connecting a system dictionary or a model.
 
 ## Features
 
@@ -18,9 +18,9 @@ has no official catalog release yet.
 
 ## Getting started
 
-In a test workspace with Dictionary available, start with one lookup.
+After installing Dictionary in your workspace, add it to an Area.
 
-1. Bind Dictionary in an Area, allow lookup and select the Mac to use.
+1. Bind the Dictionary connector, allow lookup and select the Mac to use.
 2. Enable **Look Up**. Enter one word or phrase on a single line and choose
    **Look Up**. If there is no match, check spelling and the dictionaries
    enabled in the Dictionary app on that Mac.
