@@ -108,11 +108,7 @@ dataset for future copy migration or rollback.
 
 ### Local checks
 
-Use Node.js 24.12+ with a reviewed components checkout supporting
-`chatSummary:1`. The current public workflow pin predates this feature.
-For development, point AIDES_COMPONENT_CLI at the checkout's absolute
-`cli/index.mts` path. Align all workflow pins with the reviewed public
-revision before release.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout.
 
 ~~~sh
 for command in inspect validate locales test package; do node "$AIDES_COMPONENT_CLI" "$command"; done
