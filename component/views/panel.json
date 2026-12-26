@@ -4,6 +4,15 @@
   "accessibility": "@l10n:panel.accessibility",
   "emptyState": "@l10n:panel.empty",
   "errorState": "@l10n:panel.error",
+  "chat": [
+    {
+      "mode": "temporary",
+      "connector": "dictionary",
+      "operation": "lookup",
+      "layout": "text",
+      "fields": ["source","term","found","definition","truncated"]
+    }
+  ],
   "state": {"term":""},
   "dataSources": [{"id":"recent","operation":"history","name":"@l10n:field.history","input":{"limit":1}}],
   "actions": [
@@ -43,7 +52,7 @@
     {
       "type": "result",
       "action": "lookup",
-      "title": "@l10n:field.match",
+      "title": "@l10n:ui.source.system",
       "fields": ["term","found","definition","truncated"],
       "columns": {
         "term": {"label":"@l10n:field.term"},
@@ -52,7 +61,7 @@
         "truncated": {"label":"@l10n:field.truncated"}
       }
     },
-    {"type":"text","text":"@l10n:guide.missing"},
+    {"type":"text","text":"@l10n:lookup.credit"},
     {"type":"button","title":"@l10n:action.favorite","action":"favorite"},
     {"type":"navigation","target":"vocabulary","title":"@l10n:view.vocabulary.name"},
     {

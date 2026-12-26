@@ -62,7 +62,9 @@ test('The host rejects widened Apple permissions and older targets', t => {
 
 test('English fallback, a partial third locale, bounded runtime files and archive verification', t => {
   const {dir,run} = project(t, runtime)
-  assert.deepEqual(run(['inspect']).hostRequirements, {apple:1})
+  const info = run(['inspect'])
+  assert.deepEqual(info.hostRequirements, {apple:1,chatSummary:1})
+  assert.deepEqual(info.chatPages, ['views/panel.json'])
   const {files,locales} = run(['validate'])
   assert.ok(files.every(file => /^(component\.json|connector\/|views\/|skills\/explain\/|locales\/)/.test(file)))
   assert.deepEqual(locales.unused, [])

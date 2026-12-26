@@ -5,7 +5,7 @@
       "id": "lookup",
       "name": "Look up one word or phrase on the selected Mac",
       "aliases": ["查系统词典","查询短语"],
-      "description": "Look up one explicitly requested term. Supply only that selection. Omit offset for the entire phrase. Optional offset points at a character in the selection in zero-based UTF-16 units. Never enumerate a dictionary, save or forward its definition. Report the first system match as plain text. On no match, suggest checking enabled dictionaries on the selected Mac.",
+      "description": "Look up one explicitly requested term. Supply only that selection. Omit offset for the entire phrase. Optional offset points at a character in the selection in zero-based UTF-16 units. Only the host may show a temporary system result on the authorized Mac in Chat. Never enumerate dictionaries, quote, save or forward a definition. Do not retry on another device or infer missing results. On no match, suggest checking enabled dictionaries on the selected Mac.",
       "input": {
         "type": "object",
         "properties": {

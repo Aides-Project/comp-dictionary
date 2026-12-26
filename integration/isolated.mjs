@@ -58,7 +58,7 @@ try {
   const area = uuid()
   await call('areas',{name:'Test words',icon:'book',id:area})
   const api = (action,fields={}) => call('components/manage',{action,...fields,
-    ...(['catalog','bind','invoke','approve','page'].includes(action)?{hostCapabilities:{apple:1}}:{})})
+    ...(['catalog','bind','invoke','approve','page'].includes(action)?{hostCapabilities:{apple:1,chatSummary:1}}:{})})
   const catalog = () => api('catalog',{area,localeCapability:3})
   const edit = async (action,fields) => api(action,{revision:(await catalog()).revision,...fields})
   const {workspaceID,installations} = await catalog()
@@ -79,7 +79,7 @@ try {
   const panel = await bind('view','panel',{connector:grant.id})
   const words = await bind('view','vocabulary',{connector:grant.id})
   const active = (await catalog()).installations.find(i=>i.id===installation)
-  assert.deepEqual(active.hostRequirements,{apple:1})
+  assert.deepEqual(active.hostRequirements,{apple:1,chatSummary:1})
   assert.deepEqual(active.locales.en,en)
   assert.deepEqual(active.locales['zh-Hans'],zh)
   const scope = page => ({workspaceID,area,binding:page.id,version:page.version,presentationVersion:4})
