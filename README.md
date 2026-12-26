@@ -53,6 +53,15 @@ Search by term or turn on **Favorites only**. Filters apply before pagination.
 Start a new search on page 1. With a blank search, use **Reload** to apply
 the page number and favorites filter. A page holds up to 25 entries.
 
+### Check a system definition in Chat
+
+On the Mac authorized for lookup, ask “Look up ‘scoop’ in the system
+dictionary.” With Agent access, the host can show the word, source, match
+status, plain-text definition and any truncation warning in a temporary
+card on that Mac. No match? Check the spelling and enabled dictionaries.
+If access ends or the card expires, make a new request to look up the word
+again. Reopening the chat never repeats the lookup.
+
 ### Ask for an explanation or make a card
 
 In Chat, choose **Explain a word** and ask “How is scoop used as a verb?”
@@ -61,12 +70,12 @@ Check the term, skill and model before sending.
 
 For study, select just the word and choose **Add to Flashcards**. Review
 the question, your own answer and the destination deck before saving.
-Never copy a system definition into a card.
+Never copy a system definition into a flashcard.
 
 ## Requirements
 
-- Use Aides 0.8.1 or later. For system lookup, both client and server need
-  Apple v1 support. The selected Mac must be reachable and unlocked. Lookup
+- Use Aides 0.8.3 or later. Both client and server need Apple v1 and
+  chat summary v1 support. The selected Mac must be reachable and unlocked. Lookup
   works offline on that Mac while the workspace host remains reachable.
 - Personal entries need the workspace host. They work without an Apple
   source, internet access or a model.
@@ -77,7 +86,8 @@ Never copy a system definition into a card.
 
 - Allow the selected Mac to look up one explicit term at a time. Agent
   requests need their own applicable grants. The system definition stays
-  out of personal entries, history, AI prompts and cards.
+  out of personal entries, saved terms, chat history, model inputs and
+  flashcards. The temporary result has no save, share or retry actions.
 - Allow personal entry reads and searches together. Enable add, edit,
   delete and history operations separately as needed. All writes need host
   approval. If a dataset revision or record version changes, the write stops.
@@ -98,16 +108,18 @@ dataset for future copy migration or rollback.
 
 ### Local checks
 
-Use Node.js 24.12+ and check out the tools revision from the workflow.
+Use Node.js 24.12+ with a reviewed components checkout supporting
+`chatSummary:1`. The current public workflow pin predates this feature.
+For development, point AIDES_COMPONENT_CLI at the checkout's absolute
+`cli/index.mts` path. Align all workflow pins with the reviewed public
+revision before release.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
 for command in inspect validate locales test package; do node "$AIDES_COMPONENT_CLI" "$command"; done
 for fixture in test/fixtures/contracts*.json; do node "$AIDES_COMPONENT_CLI" test component "$fixture"; done
 node --test 'test/**/*.test.mjs'
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
+node "$AIDES_COMPONENT_CLI" publication check --version 1.1.0
 ~~~
 
 Use a disposable debug server and synthetic fixtures for integration tests.
@@ -120,9 +132,9 @@ Set AIDES_DEBUG_SERVER to a compatible absolute debug AidesServer path with
 a matching AidesComponentRunner. Run the following from the repository root.
 
 ~~~sh
-zip=dist/dictionary-1.0.0.zip
-node .aides-tools/cli/isolated.mts "$zip" test/fixtures/local.json
-node .aides-tools/cli/isolated.mts "$zip" test/fixtures/panel.json
+zip=dist/dictionary-1.1.0.zip
+node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" "$zip" test/fixtures/local.json
+node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" "$zip" test/fixtures/panel.json
 node integration/isolated.mjs "$zip"
 ~~~
 
@@ -134,6 +146,13 @@ and denied states. Test the real lookup separately in a trusted test catalog.
 Check a phrase, mixed scripts, a missing word, target disconnect and revocation.
 Select a synthetic PDF word, preview a card with a bound target and cancel.
 Repeat without Flashcards access. Verify no write occurs in either case.
+
+Use a synthetic definition with a unique marker for chat tests. Verify it
+appears only in the authorized Mac’s temporary card. Inspect local and cloud
+model inputs, receipts, saved messages and a second client's view for the
+marker. Check expiry, revocation, cancellation and an offline Mac. Verify
+that no additional lookup runs. To roll back, use the previously signed
+version with its compatible host and preserve the personal dataset.
 
 ## Contributing
 

@@ -7,7 +7,10 @@ target. Preserve caller, Area, device and installation checks. Exercise unavaila
 and denied paths in a disposable host. Do not retry on another device or service.
 
 Keep system definitions out of datasets, automatic reads, script inputs, fixtures,
-model prompts and card payloads. Never copy or enumerate dictionaries. Use invented
+model prompts, ordinary messages and flashcard payloads. Chat may only show a
+verified, temporary, read-only projection of the system lookup on the authorized
+Mac. Never add a save action or republish a definition when the lease expires.
+Never copy or enumerate dictionaries. Use invented
 test data. Keep AI explanations clearly labeled and require the user to choose the
 text, destination and model. Card preview and writes belong to the host and a
 separately bound Flashcards target.

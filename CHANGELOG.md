@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+
+- View a temporary, read-only system dictionary result in Chat on the authorized Mac. See the source, word, match status and any truncation warning in English or Simplified Chinese.
+- AI explanations stay separate from temporary lookup results. Missing or expired results never trigger another lookup.
+
+### Upgrade
+
+- Requires Aides 0.8.3 with Apple v1 and chat summary v1. Existing lookup grants and personal datasets are unchanged.
+
 ## 1.0.0
 
 ### Added
